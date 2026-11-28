@@ -224,3 +224,7 @@ __marimo__/
 
 # Local conda environment for pymeep (recreate with mamba; see install-memo.md)
 meep-env/
+
+# Simulation outputs (regenerate by running the scripts)
+*.png
+*.npz

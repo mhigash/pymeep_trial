@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local conda environment for pymeep (recreate with mamba; see install-memo.md)
+meep-env/

@@ -1,0 +1,6 @@
+name: meep-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pymeep=1.35.1=nompi_*

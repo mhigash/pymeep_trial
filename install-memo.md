@@ -4,7 +4,7 @@
 
 ## Summary
 
-PyMeep 1.35.1 (MIT Meep's Python interface) is installed in a conda environment at `/Users/mhigash/Documents/code/pymeep/meep-env`, running Python 3.13. Conda came from Miniforge, installed with Homebrew. A short test simulation ran successfully. The existing `venv` folder was not changed.
+PyMeep 1.35.1 (MIT Meep's Python interface) is installed in a conda environment at `/Users/mhigash/Documents/code/pymeep/meep-env`, running Python 3.13. Conda came from Miniforge, installed with Homebrew. A short test simulation ran successfully. The earlier pip `venv` was later deleted. The environment can be rebuilt from `environment.yml` in this repo.
 
 ## Why not pip into the existing venv
 
@@ -46,6 +46,16 @@ PyMeep 1.35.1 (MIT Meep's Python interface) is installed in a conda environment 
    print(sim.get_field_point(mp.Ez, mp.Vector3()))
    ```
 
+## Recreating the environment (e.g. after cloning)
+
+`environment.yml` pins the same Python and pymeep build. With Miniforge installed (step 1), run this from the repo root:
+
+```bash
+mamba env create -f environment.yml -p ./meep-env
+```
+
+`meep-env/` is listed in `.gitignore`, so it is never committed.
+
 ## How to use the environment
 
 Run the one-time shell setup so `conda activate` works, then restart the terminal.
@@ -74,7 +84,7 @@ python your_script.py
 | Environment path | `/Users/mhigash/Documents/code/pymeep/meep-env` |
 | Python | 3.13 |
 | pymeep | 1.35.1, `nompi` build, from conda-forge |
-| Old venv | `/Users/mhigash/Documents/code/pymeep/venv`, Python 3.15.2, unchanged |
+| Environment spec | `environment.yml` (conda-forge, Python 3.13, pymeep 1.35.1 `nompi_*`) |
+| Old venv | Python 3.15.2 pip venv, deleted 2026-11-28 (not needed for Meep) |
 
-- The old `venv` holds only pip and is not needed for Meep. It can be deleted.
 - For parallel runs with MPI, a separate environment with an `mpi_mpich_*` build of pymeep would be needed.
